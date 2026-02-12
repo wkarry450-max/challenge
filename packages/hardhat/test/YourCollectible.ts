@@ -22,7 +22,8 @@ describe("🚩 Challenge: 🎟 Simple NFT Example 🤓", function () {
 
     it("Should deploy the contract", async function () {
       const YourCollectible = await ethers.getContractFactory(contractArtifact);
-      myContract = await YourCollectible.deploy();
+      myContract = (await YourCollectible.deploy()) as YourCollectible;
+      await myContract.waitForDeployment();
       console.log("\t", " 🛰  Contract deployed on", await myContract.getAddress());
     });
 
@@ -36,7 +37,7 @@ describe("🚩 Challenge: 🎟 Simple NFT Example 🤓", function () {
         console.log("\t", " ⚖️ Starting balance: ", Number(startingBalance));
 
         console.log("\t", " 🔨 Minting...");
-        const mintResult = await myContract.mintItem(owner.address, "QmfVMAmNM1kDEBYrC2TPzQDoCRFH6F5tE1e9Mr4FkkR5Xr");
+        const mintResult = await myContract.mintItem(owner.address, "QmYx6GsYAKnNzZ9A6NvEKV9nf1VaDzJrqDR23Y8YSkebLU");
         console.log("\t", " 🏷  mint tx: ", mintResult.hash);
 
         console.log("\t", " ⏳ Waiting for confirmation...");

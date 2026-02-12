@@ -1,0 +1,3 @@
+name,image_file,description,trait_type_1,trait_value_1,trait_type_2,trait_value_2,trait_type_3,trait_value_3
+Example NFT 1,image1.jpg,This is the first example NFT,Rarity,Common,Color,Blue,Type,Artwork
+Example NFT 2,image2.jpg,This is the second example NFT,Rarity,Rare,Color,Gold,Type,Collectible  
